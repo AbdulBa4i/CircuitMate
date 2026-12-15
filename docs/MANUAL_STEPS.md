@@ -145,7 +145,7 @@ Run `python scripts/evaluate.py latency -n 20`. It prints time-to-first-token fo
 The two detector models come from GitHub users **hassanmroueh2003** and **ravi-ranjan707089**. Neither
 repository states a licence, which by default means all rights reserved. What I did: the weights are
 **not** in this repo. `setup_models.py` downloads them from the authors' repos at pinned commits (SHA-256
-checked) for your own use, and the README credits both authors.
+checked) for your own use. See the README for licensing details.
 
 * For a college event this is normally fine. Credit them on a slide.
 * For anything beyond that, open an issue on their repos asking for a licence, **or** use only your own

@@ -98,15 +98,9 @@ That exporter was checked against Ultralytics' official `yolov8n.pt` on their re
 
 Their outputs are unified into one vocabulary and fused with Weighted Box Fusion.
 
-**Credit and licensing.** The detector weights are third-party work by
-[Hassan Mroueh](https://github.com/hassanmroueh2003/Electronic-Component-Detection-using-YOLOv8)
-(trained on the Roboflow *Electronics Components* dataset by Jovine) and
-[Ravi Ranjan](https://github.com/ravi-ranjan707089/ComponentDetector). Neither repository states a
-licence, so the weights are **not** included in this repository: `setup_models.py` downloads them from
-the original repositories at pinned commits and verifies their SHA-256. Ask the authors before any
-commercial use, or train your own (below).
+**Detector weights.** The weights are distributed separately. `setup_models.py` downloads pinned versions and verifies their SHA-256 checksums. Neither source repository lists a license for the weights. Check permission before commercial use or train your own models.
 
-**Honest accuracy note.** The numbers above are the authors' own validation results. They have
+**Accuracy.** The figures above come from the detectors' validation sets. They have
 not been measured on your bench. Accuracy depends heavily on camera angle, lighting and the exact
 parts in your kit. For the best live results:
 
