@@ -46,3 +46,14 @@ def test_synthesized_project_converts_to_guided_project():
     assert guided.title == proj.title
     assert len(guided.steps) > 0
     assert any(step["expect"] for step in guided.steps)
+
+
+def test_duplicate_parts_do_not_replace_missing_categories():
+    synth = CircuitSynthesizer()
+    repeated = ["LED", " red led ", "LED"]
+    assert not any(p.id == "recipe_led_indicator" for p in synth.match_projects(repeated))
+
+    projects = synth.match_projects(repeated + ["resistor", "resistor"])
+    indicator = next(p for p in projects if p.id == "recipe_led_indicator")
+    assert sorted(indicator.required_materials) == ["Led", "Resistor"]
+    assert indicator.missing_materials == ["Breadboard (missing)"]
